@@ -1,5 +1,20 @@
 # Global Vessel Intelligence System (GVIS)
 
+[![Launch Dashboard](https://img.shields.io/badge/Launch-Live_Demo-0284C7?style=for-the-badge&logo=streamlit&logoColor=white)](https://global-vessel-intelligence.streamlit.app/)
+
+## Interactive Dashboard
+
+Explore the Global Vessel Intelligence System online:
+
+**https://global-vessel-intelligence.streamlit.app/**
+
+The public dashboard demonstrates vessel movement analytics,
+interactive maritime maps, trajectory analysis and fleet intelligence.
+
+Note: The public demonstration uses synthetic vessel data.
+The local system processes actual AIS observations through
+an automated Python and MySQL data pipeline.
+
 ![Python](https://img.shields.io/badge/Python-3.11-blue)
 ![MySQL](https://img.shields.io/badge/MySQL-Database-orange)
 ![Tests](https://img.shields.io/badge/Tests-5%20Passed-brightgreen)
