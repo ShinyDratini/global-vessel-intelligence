@@ -1,235 +1,358 @@
 # Global Vessel Intelligence System (GVIS)
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue)
-![MySQL](https://img.shields.io/badge/Database-MySQL-orange)
-![Streamlit](https://img.shields.io/badge/Dashboard-Streamlit-red)
-![Status](https://img.shields.io/badge/Status-In_Development-yellow)
+![MySQL](https://img.shields.io/badge/MySQL-Database-orange)
+![Tests](https://img.shields.io/badge/Tests-5%20Passed-brightgreen)
 ![License](https://img.shields.io/badge/License-MIT-green)
+![Status](https://img.shields.io/badge/Status-In%20Development-yellow)
 
 ## Project Overview
 
-The Global Vessel Intelligence System (GVIS) is an end-to-end maritime intelligence platform designed to transform vessel movement data into actionable insights for shipping, logistics, supply chain management and commodity trading.
+The Global Vessel Intelligence System (GVIS) is an
+end-to-end maritime data engineering and analytics platform
+designed to transform Automatic Identification System (AIS)
+observations into actionable vessel intelligence.
 
-The project combines AIS data, geospatial analytics, machine learning, database management and automated reporting.
+The system currently focuses on the Singapore Strait,
+one of the world's most important maritime trade corridors.
 
-## Project Objectives
+GVIS combines automated AIS collection, relational database
+architecture, incremental ETL, maritime analytics, destination
+normalisation and vessel data quality scoring.
 
-- Monitor global vessel movements and maritime traffic.
-- Identify port congestion and operational bottlenecks.
-- Predict vessel arrival times and potential delays.
-- Analyse maritime commodity flow patterns.
-- Detect abnormal vessel behaviour.
-- Automate maritime intelligence reporting.
+## Business Objectives
 
-## Core Modules
+- Monitor commercial vessel movements.
+- Analyse cargo and tanker fleet composition.
+- Identify vessel movement patterns.
+- Develop destination and maritime trade intelligence.
+- Assess the quality and freshness of vessel observations.
+- Establish a foundation for port congestion analytics.
+- Support future ETA prediction and commodity flow modelling.
 
-| Module | Description |
-|---|---|
-| Vessel Tracking | Live AIS data ingestion and historical vessel tracking |
-| Port Congestion | Geofencing, waiting times and port turnaround analysis |
-| ETA Prediction | Machine learning-based arrival time estimation |
-| Commodity Intelligence | Crude oil tanker and LNG carrier movement analysis |
-| Maritime Risk | Anomaly detection and disruption monitoring |
-| Intelligence Dashboard | Interactive maps, KPIs and automated reporting |
+## Current Project Results
+
+Development checkpoint: 1 December 2026 (SGT).
+
+| Metric | Result |
+|---|---:|
+| Unique vessel profiles | 837 |
+| Vessels with quality scores | 837 |
+| Automated pipeline stages | 6 |
+| SQL scripts | 21 |
+| Latest 10 pipeline success rate | 100% |
+| Average full pipeline runtime (2 runs) | 17.19 minutes |
+| Historical scoring snapshots | 7 |
+| Historical quality score records | 5,426 |
+| Automated dependency tests passed | 5/5 |
+| Duplicate integrated vessel profiles | 0 |
+| Orphan position records | 0 |
+| Orphan static records | 0 |
+| Orphan quality scores | 0 |
 
 ## System Architecture
 
 ```mermaid
 flowchart TD
-    A[AIS Data Stream] --> D[Python Data Ingestion]
-    B[Marine Weather API] --> D
-    C[Port Reference Data] --> D
-    D --> E[Data Processing]
-    E --> F[MySQL Database]
-    F --> G[Geospatial Analytics]
-    F --> H[Machine Learning]
-    F --> I[Commodity Analytics]
-    G --> J[Streamlit Dashboard]
-    H --> J
-    I --> J
-    J --> K[Reports and Alerts]
+
+    A[AISStream WebSocket API]
+
+    A --> B[Dynamic AIS Collection]
+    A --> C[Static AIS Collection]
+
+    B --> D[Raw Position CSV]
+    C --> E[Raw Static CSV]
+
+    D --> F[Dynamic ETL]
+    E --> G[Static ETL]
+
+    F --> H[(MySQL Database)]
+    G --> H
+
+    H --> I[Vessel Intelligence Views]
+    H --> J[Destination Normalisation]
+    H --> K[Data Quality Scoring]
+
+    I --> L[Integrated Maritime Intelligence]
+    J --> L
+    K --> L
+
+    L --> M[Future Streamlit Dashboard]
+    L --> N[Future Machine Learning Models]
 ```
+For database relationships, schema definitions, data dictionary
+and SQL scripts, refer to the
+[Database Documentation](docs/DATABASE.md).
+## Automated Data Pipeline
+
+The automated pipeline consists of six stages.
+
+| Stage | Description |
+|---|---|
+| 1 | Dynamic AIS collection |
+| 2 | Static AIS collection |
+| 3 | Dynamic AIS ingestion |
+| 4 | Static AIS ingestion |
+| 5 | Destination reference loading |
+| 6 | Vessel quality scoring |
+
+Pipeline capabilities include:
+
+- Incremental file ingestion
+- SHA-256 file fingerprinting
+- Duplicate observation prevention
+- Database transaction management
+- Automatic retry with exponential backoff
+- Stage dependency management
+- Execution locking
+- Rotating application logs
+- Pipeline execution monitoring
+- Historical quality score storage
+- Retry-safe quality scoring snapshots
+- Windows Task Scheduler configuration
+
+## Maritime Intelligence
+
+### Fleet Composition
+
+- Vessel type classification
+- Cargo and tanker segmentation
+- Vessel dimensions and draught analysis
+- Commercial fleet composition
+- Vessel profile completeness
+
+### Movement Intelligence
+
+- Stationary vessel identification
+- Slow-moving and cruising vessel classification
+- Historical movement transitions
+- Observation frequency analysis
+- Position freshness assessment
+
+### Destination Intelligence
+
+- AIS destination normalisation
+- Port and country reference mapping
+- UN/LOCODE integration
+- Destination mapping confidence
+- Commercial destination concentration analysis
+- Unresolved destination prioritisation
+
+### Data Quality Intelligence
+
+GVIS uses a rule-based scoring framework to assess
+the analytical suitability of vessel observations.
+
+| Component | Maximum Score |
+|---|---:|
+| Attribute completeness | 35 |
+| Observation freshness | 25 |
+| Navigation consistency | 20 |
+| Historical observation depth | 20 |
+| Total | 100 |
+
+Each scoring execution generates a historical snapshot
+that can be linked to its corresponding pipeline execution.
+
+## Historical Data Quality Results
+
+| Metric | Initial | Latest |
+|---|---:|---:|
+| Vessels scored | 706 | 837 |
+| Average quality score | 41.56 | 50.14 |
+| Completeness | 17.98 | 20.62 |
+| Freshness | 8.24 | 12.49 |
+| Consistency | 12.20 | 13.01 |
+| Historical depth | 3.13 | 4.02 |
+
+The average fleet quality score increased by 20.64%
+between the initial and latest stored scoring snapshots.
+
+Changes in fleet composition and observation freshness
+should be considered when interpreting these results.
 
 ## Technology Stack
 
-| Category | Technologies |
+| Category | Technology |
 |---|---|
-| Programming | Python 3.11 |
-| Database | MySQL, SQLAlchemy |
-| Data Engineering | Pandas, NumPy, WebSockets |
-| Geospatial Analytics | GeoPandas, Shapely, Geopy |
-| Machine Learning | Scikit-learn, XGBoost |
-| Visualisation | Plotly, Matplotlib, Seaborn |
-| Interactive Mapping | Folium, PyDeck |
-| Web Application | Streamlit |
-| Testing | Pytest |
+| Programming | Python |
+| Database | MySQL |
+| Data processing | Pandas, NumPy |
+| Data collection | WebSockets, AISStream |
+| Database connectivity | MySQL Connector |
+| Geospatial analysis | GeoPandas, Shapely, Geopy |
+| Visualisation | Matplotlib, Seaborn, Folium |
 | Automation | Windows Task Scheduler |
-| Version Control | Git, GitHub |
-
-## Planned Data Sources
-
-- AISStream
-- MarineCadastre
-- IMF PortWatch
-- Open-Meteo
-- World Port Index
-- EIA
-- UN Comtrade
-
-Data availability, coverage and licensing will be evaluated during development.
+| Testing | Pytest, unittest |
+| Version control | Git, GitHub |
+| Future dashboard | Streamlit, Plotly |
+| Future machine learning | Scikit-learn, XGBoost |
 
 ## Repository Structure
 
 ```text
 global-vessel-intelligence/
-├── config/
-├── data/
-│   ├── raw/
-│   ├── processed/
-│   └── reference/
-├── notebooks/
-├── src/
-│   ├── ingestion/
-│   ├── preprocessing/
-│   ├── analytics/
-│   ├── models/
-│   └── reporting/
-├── sql/
-├── dashboard/
-├── tests/
-├── models/
-├── reports/
-├── logs/
-├── .env.example
-├── .gitignore
-├── requirements.txt
-├── LICENSE
-└── README.md
+|
+|-- config/
+|-- data/
+|   |-- raw/
+|   |-- processed/
+|   |-- reference/
+|
+|-- notebooks/
+|-- src/
+|   |-- analytics/
+|   |-- database/
+|   |-- ingestion/
+|   |-- preprocessing/
+|   |-- pipeline/
+|   |-- models/
+|   |-- reporting/
+|   |-- utils/
+|
+|-- sql/
+|-- scripts/
+|-- tests/
+|-- dashboard/
+|-- docs/
+|-- reports/
+|-- logs/
+|
+|-- .env.example
+|-- .gitignore
+|-- requirements.txt
+|-- README.md
+|-- LICENSE
 ```
-
-## Phase 1 - Initial Research Results
-
-### Live AIS Data Collection
-
-The initial data collection engine successfully established
-a WebSocket connection to AISStream and collected vessel
-position reports across the Singapore Strait.
-
-| Metric | Result |
-|---|---:|
-| Collection Duration | 5 minutes |
-| AIS Position Reports | 211 |
-| Unique Vessels | 171 |
-| Stationary Vessels | 125 |
-| Moving Vessels | 45 |
-| Unknown Movement Status | 1 |
-| Movement Classification Coverage | 99.42% |
-
-### Vessel Movement Analysis
-
-| Movement Classification | Vessel Count | Percentage |
-|---|---:|---:|
-| Stationary | 125 | 73.10% |
-| Cruising | 23 | 13.45% |
-| Slow Moving | 21 | 12.28% |
-| High Speed | 1 | 0.58% |
-| Unknown | 1 | 0.58% |
-
-### AIS Data Quality Assessment
-
-A rule-based validation framework was developed to
-compare reported AIS navigation status against
-speed-based vessel movement classifications.
-
-| Potential Inconsistency | Vessel Count |
-|---|---:|
-| Underway but Stationary | 46 |
-| Anchored but Moving | 2 |
-| Moored but Moving | 5 |
-| Total Flagged Observations | 53 |
-| Percentage Flagged | 30.99% |
-
-### Geospatial Intelligence
-
-Implemented interactive Folium maps featuring:
-
-- Vessel position tracking
-- Colour-coded movement classifications
-- Interactive vessel information popups
-- Vessel movement filters
-- Maritime traffic density heatmaps
-- Fullscreen navigation
-- Geographical distance measurement
-- HTML map exports
-
-### Business Insights
-
-The preliminary analysis highlights the importance
-of combining vessel speed, reported navigation status
-and geographical information when developing maritime
-operational intelligence.
-
-### Research Limitations
-
-- Results are based on a five-minute AIS snapshot.
-- AIS coverage may not represent all vessels in the region.
-- Navigation consistency flags do not establish reporting errors.
-- Vessel density alone does not establish port congestion.
-- Historical vessel trajectories are required for further validation.
-
-## Development Roadmap
-
-- [x] Phase 1 - Project Initialisation and AIS Data Collection
-- [ ] Phase 2 - Database Design and ETL Pipeline
-- [ ] Phase 3 - Interactive Vessel Tracking
-- [ ] Phase 4 - Port Congestion Analytics
-- [ ] Phase 5 - Machine Learning ETA Prediction
-- [ ] Phase 6 - Commodity Flow Intelligence
-- [ ] Phase 7 - Maritime Risk and Anomaly Detection
-- [ ] Phase 8 - Streamlit Intelligence Dashboard
-- [ ] Phase 9 - Automated Reporting and Monitoring
-- [ ] Phase 10 - Deployment and Documentation
 
 ## Installation
 
+### 1. Clone the repository
+
 ```bash
 git clone https://github.com/ShinyDratini/global-vessel-intelligence.git
-cd global-vessel-intelligence
 
+cd global-vessel-intelligence
+```
+
+### 2. Create the Python environment
+
+```bash
 conda create -n gvis python=3.11 -y
+
 conda activate gvis
 
 pip install -r requirements.txt
 ```
 
-Create a local `.env` file using `.env.example` and configure the required credentials.
+### 3. Configure environment variables
 
-## Industry Applications
+Create a local `.env` file using `.env.example`
+as a configuration template.
 
-- Maritime operations and vessel monitoring
-- Port and terminal operations
-- Freight forwarding and logistics
-- Supply chain risk management
-- Commodity trading and market intelligence
-- Energy transportation analytics
+Configure your own AISStream API key and MySQL credentials.
 
-## Future Enhancements
+Never commit the `.env` file to version control.
 
-- Deep learning vessel trajectory prediction
-- Global maritime trade network analysis
-- Commodity price and vessel flow correlation modelling
-- Vessel routing and voyage cost optimisation
-- AI-generated maritime intelligence briefings
-- Cloud-based real-time streaming architecture
+### 4. Initialise the database
 
-## Author
+Execute the database schema, migration and view creation
+scripts in dependency order.
 
-Developed as an independent portfolio project combining professional logistics and supply chain experience with postgraduate training in data analytics.
+Refer to the database documentation for setup instructions.
 
-## Disclaimer
+Migration scripts should not be repeatedly executed
+against an already configured database.
 
-This project is intended for educational, research and portfolio purposes. It is not intended for navigational, commercial trading or safety-critical operational decisions. AIS data may contain inaccuracies, missing observations and reporting delays.
+### 5. Run the automated pipeline
+
+```bash
+python -m src.pipeline.run_pipeline
+```
+
+### 6. Process existing observations only
+
+```bash
+python -m src.pipeline.run_pipeline --skip-collection
+```
+
+### 7. Generate vessel quality scores
+
+```bash
+python -m src.analytics.vessel_quality_loader
+```
+
+### 8. Run automated tests
+
+```bash
+python -m pytest tests -v
+```
+
+## Testing and Reliability
+
+Automated dependency tests cover:
+
+- Successful pipeline execution
+- Dynamic ingestion failure
+- Static ingestion failure
+- Destination loading failure
+- Quality scoring failure
+
+Additional validation includes:
+
+- Duplicate profile detection
+- Referential integrity checks
+- Score component validation
+- Historical snapshot validation
+- Sequential retry idempotency
+
+## Project Roadmap
+
+| Phase | Description | Status |
+|---|---|---|
+| 1 | Project setup and AIS collection | Completed |
+| 2 | Database, ETL and maritime intelligence | Finalising |
+| 3 | Vessel tracking and trajectory analytics | Planned |
+| 4 | Port congestion and geofencing | Planned |
+| 5 | ETA prediction and machine learning | Planned |
+| 6 | Commodity flow intelligence | Planned |
+| 7 | Maritime risk and anomaly detection | Planned |
+| 8 | Interactive Streamlit dashboard | Planned |
+| 9 | Advanced automation | Planned |
+| 10 | Deployment | Planned |
+
+## Current Limitations
+
+- AIS collection is intermittent rather than continuous.
+- Monitoring currently focuses on the Singapore Strait.
+- Historical vessel observation depth remains limited.
+- AIS destinations are self-reported and may be ambiguous.
+- Vessel type does not establish actual cargo carried.
+- Navigation inconsistencies are indicators, not confirmed
+  maritime incidents.
+- Data quality scores are heuristic rather than externally
+  validated reliability measures.
+- Local scheduled execution depends on computer availability.
+- ETA prediction and commodity flow modelling are future work.
+
+## Data Source
+
+AIS observations are collected using AISStream.
+
+https://aisstream.io/
+
+Raw AIS observations, database credentials and generated
+data reports are excluded from the public repository.
+
+Users must comply with applicable data provider terms.
 
 ## License
 
-This project is licensed under the MIT License.
+This project's source code is distributed under the MIT License.
+Third-party AIS data remains subject to its applicable terms.
+
+## Author
+
+Developed as an independent maritime analytics and
+data engineering portfolio project, combining logistics
+domain knowledge with Python, SQL, automation and analytics.

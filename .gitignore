@@ -52,3 +52,22 @@ models/*
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Runtime lock files
+*.lock
+
+# Temporary backup files
+*.bak
+*.tmp
+*.swp
+
+# Temporary connection diagnostics
+/test_connection.py
+
+# Testing cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Runtime lock files
+*.lock
